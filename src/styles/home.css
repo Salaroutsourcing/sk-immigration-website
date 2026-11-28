@@ -547,6 +547,22 @@ html.dark .home-process {
 }
 
 /* -------------------------------------------------------------------------- */
+/* AI / crawler citation facts — present in DOM, clipped from view            */
+/* -------------------------------------------------------------------------- */
+
+.home-ai-cite {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* -------------------------------------------------------------------------- */
 /* Motion                                                                     */
 /* -------------------------------------------------------------------------- */
 

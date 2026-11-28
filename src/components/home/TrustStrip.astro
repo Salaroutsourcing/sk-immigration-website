@@ -1,15 +1,16 @@
 ---
-import { BUSINESS } from '../../lib/config';
-
+/**
+ * Human-facing trust signals — compliance/citation copy lives in footer + AI cite block.
+ */
 const FACTS = [
-  { label: 'SECP registered', value: `CUIN ${BUSINESS.cuin}` },
-  { label: 'Head office', value: 'Rawalpindi, Pakistan' },
-  { label: 'Support', value: 'Online-first · walk-in by appointment' },
-  { label: 'Promise', value: 'No visa guarantees' },
+  { label: 'First step', value: 'Free assessment' },
+  { label: 'Fees', value: 'Always in writing' },
+  { label: 'Reach', value: 'Pakistan · Gulf · Europe' },
+  { label: 'Support', value: 'Online & by appointment' },
 ] as const;
 ---
 
-<section class="home-trust" aria-label="Trust facts">
+<section class="home-trust" aria-label="Why clients choose SK">
   <ul class="home-trust__list">
     {
       FACTS.map((item) => (
