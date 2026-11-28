@@ -10,7 +10,7 @@ interface Props {
 
 const { service, index } = Astro.props;
 const accent = SERVICE_ACCENTS[service.accent];
-const explore = service.cta.startsWith('Explore') ? service.cta : `Explore ${service.title}`;
+const ctaLabel = service.cta;
 ---
 
 <article
@@ -44,7 +44,7 @@ const explore = service.cta.startsWith('Explore') ? service.cta : `Explore ${ser
     )
   }
   <a class="svc-card__cta" href={service.href}>
-    <span>{explore}</span>
+    <span>{ctaLabel}</span>
     <span class="svc-card__arrow" aria-hidden="true">→</span>
   </a>
 </article>

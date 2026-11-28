@@ -86,6 +86,17 @@ export const SK_TOOLS: SkTool[] = [
     badge: 'Compare',
   },
   {
+    slug: 'start',
+    href: '/start/',
+    title: 'Eligibility Start',
+    short: 'Study · Visit · Business · Documents readiness check',
+    description:
+      'Pick a pathway and complete a guided eligibility check with a readiness score, gaps to fix, and next steps.',
+    kind: 'match',
+    badge: 'Start',
+    featured: true,
+  },
+  {
     slug: 'eligibility',
     href: '/eligibility/',
     title: 'Starting-point quiz',
