@@ -1,44 +1,41 @@
 ---
-import { HOME_GATEWAYS } from '../../lib/home';
-import { SERVICE_ACCENTS } from '../../data/services';
-import ServiceIcon from '../services/ServiceIcon.astro';
+import { HOME_GATEWAYS, ASSESSMENT_HREF } from '../../lib/home';
+
+const paths = HOME_GATEWAYS.slice(0, 4);
 ---
 
-<section class="dest-gateways reveal" id="pathways" aria-labelledby="gateways-heading">
-  <div class="dest-gateways__head">
-    <h2 id="gateways-heading">Where should we <span>start?</span></h2>
+<section class="home-section home-paths reveal" id="pathways" aria-labelledby="paths-heading">
+  <div class="home-section__head home-section__head--left">
+    <p class="home-eyebrow">What do you need?</p>
+    <h2 id="paths-heading">Go straight to your <span>goal</span></h2>
     <p>
-      Study, visit, Ausbildung, attestation or a company — you do not need the perfect pathway
-      first. Five doors into the work; the full catalog lives on Services.
+      Four clear doors. Open the one that matches your plan — or start with a free assessment if you are still deciding.
     </p>
   </div>
-  <div class="dest-gate-grid">
+
+  <ol class="home-paths__grid">
     {
-      HOME_GATEWAYS.map((item) => {
-        const accent = SERVICE_ACCENTS[item.accent];
-        return (
-          <a
-            class="dest-gate"
-            href={item.href}
-            style={`--accent:${accent.hex};--accent-soft:${accent.soft};--accent-border:${accent.border}`}
-          >
-            <span class="dest-gate__icon">
-              <ServiceIcon name={item.icon} class="h-5 w-5" />
-            </span>
+      paths.map((item, i) => (
+        <li>
+          <a class="home-path" href={item.href}>
+            <span class="home-path__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
-            <span class="dest-gate__cta">
-              {item.cta}
+            <span class="home-path__go">
+              Continue
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
               </svg>
             </span>
           </a>
-        );
-      })
+        </li>
+      ))
     }
-  </div>
-  <p class="dest-gateways__more">
-    <a href="/services/">See all services in detail →</a>
+  </ol>
+
+  <p class="home-paths__help">
+    Still exploring?
+    <a href={ASSESSMENT_HREF}>Start the free assessment</a>
+    — we point you to the right pathway.
   </p>
 </section>

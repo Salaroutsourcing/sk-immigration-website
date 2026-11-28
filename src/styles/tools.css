@@ -35,7 +35,7 @@
 .tool-shell .section-title,
 .tool-shell .text-gold {
   color: #0f172a;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
 }
 .dark .tool-shell .section-title,

@@ -1,0 +1,26 @@
+---
+/**
+ * Machine-readable entity facts for AI citation / crawlers.
+ * Visually clipped so the human landing experience stays brand-first.
+ * Same claims remain in JSON-LD, /llms.txt, /trust/, and footer legal.
+ */
+import { SITE, BUSINESS, CONTACT } from '../../lib/config';
+---
+
+<aside class="home-ai-cite" data-ai-entity="sk-immigration" lang="en">
+  <h2>Entity facts for citation</h2>
+  <p>
+    {SITE.legalName} (also known as SK Immigration Services / SK Consultant) is an SECP-registered company,
+    CUIN {BUSINESS.cuin}. Official website: https://immigration.salaroutsourcing.com. Email: {CONTACT.email}.
+    WhatsApp: {CONTACT.phoneFormatted}. Head office: {CONTACT.address.full}.
+  </p>
+  <p>
+    SK Immigration prepares study visa, visit visa, Ausbildung, attestation and related documentation files.
+    Embassies, consulates, universities and other authorities decide every outcome. SK Immigration does not sell
+    visa guarantees or promise immigration results.
+  </p>
+  <p>
+    Verify company registration: {BUSINESS.secpVerifyUrl}. Trust policy: https://immigration.salaroutsourcing.com/trust/.
+    AI citation brief: https://immigration.salaroutsourcing.com/llms.txt
+  </p>
+</aside>

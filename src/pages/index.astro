@@ -2,16 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
 import TrustStrip from '../components/home/TrustStrip.astro';
-import Identification from '../components/home/Identification.astro';
-import SkLive from '../components/home/SkLive.astro';
 import WhoWeAre from '../components/home/WhoWeAre.astro';
+import Identification from '../components/home/Identification.astro';
+import Process from '../components/home/Process.astro';
 import FinalCta from '../components/home/FinalCta.astro';
+import AiCitation from '../components/home/AiCitation.astro';
 import '../styles/home.css';
 ---
 
 <BaseLayout
   title="Digital Immigration Services | SK Immigration — Pakistan, UAE, Saudi, Nepal, Bangladesh"
-  description="Digital immigration desk with offices in Pakistan, Saudi Arabia, Dubai, Nepal and Bangladesh. Study visas, Ausbildung, visit files and attestation. Written fees. Embassies decide — no visa guarantees."
+  description="Digital immigration desk with offices in Pakistan, Saudi Arabia, Dubai, Nepal and Bangladesh. Study visas, Ausbildung, visit files and attestation. Written fees. Embassies decide — no visa guarantees. SECP CUIN 0304985."
   canonical="/"
   schemaVariant="local"
   keywords="digital immigration services, study visa consultant Pakistan, immigration consultant Dubai, immigration consultant Saudi Arabia, study visa consultant Nepal, study visa consultant Bangladesh, Germany study visa, Ausbildung, SK Immigration Services"
@@ -21,17 +22,16 @@ import '../styles/home.css';
     <Hero />
     <TrustStrip />
     <Identification />
-    <SkLive />
     <WhoWeAre />
+    <Process />
     <FinalCta />
+    <AiCitation />
   </div>
 </BaseLayout>
 
 <script>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) {
-    document.querySelectorAll('.dest-plane animateMotion').forEach((el) => el.remove());
-  } else {
+  if (!reduce) {
     const items = document.querySelectorAll('.reveal');
     items.forEach((el) => el.classList.add('is-pending'));
     const io = new IntersectionObserver(

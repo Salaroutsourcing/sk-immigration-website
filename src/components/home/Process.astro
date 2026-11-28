@@ -1,22 +1,39 @@
 ---
-import { PROCESS_STEPS } from '../../lib/home';
+const steps = [
+  {
+    n: '01',
+    title: 'Tell us your goal',
+    text: 'Study, visit, Ausbildung or attestation — share where you want to go and what you already have.',
+  },
+  {
+    n: '02',
+    title: 'Get a clear roadmap',
+    text: 'We map requirements, documents, fees and timelines — so you know the plan before you commit.',
+  },
+  {
+    n: '03',
+    title: 'We prepare with you',
+    text: 'Checklists, forms and careful review — organised support from first message to file ready.',
+  },
+] as const;
 ---
 
-<section class="home-section reveal" id="how-it-works" aria-labelledby="process-heading">
+<section class="home-section home-process reveal" id="how-we-work" aria-labelledby="process-heading">
   <div class="home-section__head">
-    <h2 id="process-heading">A clearer process, from the first conversation to the <span>next step</span></h2>
-    <p>Five steps. Written scope before you pay. Government, embassy, university and regulatory decisions stay outside our control.</p>
+    <p class="home-eyebrow">How it works</p>
+    <h2 id="process-heading">Three <span>simple</span> steps</h2>
+    <p>From first message to a prepared file — calm, clear, and written down.</p>
   </div>
-  <ol class="home-steps">
+
+  <ol class="home-process__list">
     {
-      PROCESS_STEPS.map((step) => (
-        <li class="home-step">
-          <span class="home-step__n">{step.n}</span>
+      steps.map((step) => (
+        <li>
+          <span class="home-process__n" aria-hidden="true">{step.n}</span>
           <h3>{step.title}</h3>
           <p>{step.text}</p>
         </li>
       ))
     }
   </ol>
-  <p class="home-steps-note">You stay informed throughout the agreed service. Authorities decide the outcome.</p>
 </section>
