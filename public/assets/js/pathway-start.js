@@ -354,37 +354,32 @@
     };
   }
 
-  function nextSteps(path, score) {
-    const common = [
-      { t: 'Save this result', d: 'Send your answers to the SK desk — free review within working hours.' },
-      { t: 'Talk to a human', d: 'WhatsApp the result. Ask one clear question. Get a written scope before you pay.' },
-    ];
+  function prepHints(path, score) {
     if (path === 'study') {
       return [
-        { t: 'Open your study checklist', d: 'Tick what you already have. See what is missing for admissions and visa.' },
-        { t: score >= 55 ? 'Shortlist programmes' : 'Plan academics & language first', d: score >= 55 ? 'Match destinations to budget and marks.' : 'Strengthen first, then destination.' },
-        ...common,
-      ].slice(0, 4);
+        { t: 'Document checklist', d: 'Tick what you already have for admissions and visa.' },
+        {
+          t: score >= 55 ? 'Programme shortlist' : 'Academics & language first',
+          d: score >= 55 ? 'Match destinations to budget and marks.' : 'Strengthen the weak spots before you apply.',
+        },
+      ];
     }
     if (path === 'visit') {
       return [
-        { t: 'Build the visit checklist', d: 'Purpose, funds, ties and itinerary — one pack.' },
-        { t: 'Clarify host / itinerary', d: 'Invitation and day plan must match your story.' },
-        ...common,
-      ].slice(0, 4);
+        { t: 'Visit file pack', d: 'Purpose, funds, ties and itinerary — one clear story.' },
+        { t: 'Host / itinerary', d: 'Invitation and day plan must match your purpose.' },
+      ];
     }
     if (path === 'business') {
       return [
-        { t: 'Assemble company + invite pack', d: 'Agenda, invitation, company papers, financial evidence.' },
-        { t: 'Confirm travel window', d: 'Align meetings with realistic embassy timing.' },
-        ...common,
-      ].slice(0, 4);
+        { t: 'Company + invite pack', d: 'Agenda, invitation, company papers, financial evidence.' },
+        { t: 'Travel window', d: 'Align meetings with realistic embassy timing.' },
+      ];
     }
     return [
-      { t: 'Confirm attestation sequence', d: 'Notary → HEC/IBCC (if needed) → MOFA → embassy / apostille.' },
-      { t: 'Send document scans', d: 'We map the exact path for your destination.' },
-      ...common,
-    ].slice(0, 4);
+      { t: 'Attestation sequence', d: 'Notary → HEC/IBCC (if needed) → MOFA → embassy / apostille.' },
+      { t: 'Clear scans', d: 'Readable soft copies speed up remote review.' },
+    ];
   }
 
   function scoreAnswers(questions, answers) {
@@ -411,19 +406,112 @@
     let step = 0;
     const answers = {};
 
+    let inquiryDone = false;
+    let inquiryName = '';
+    let inquiryFallback = false;
+
+    function summaryBits() {
+      return questions
+        .map((q) => {
+          const opt = q.options.find((o) => o.v === answers[q.key]);
+          return opt ? `${q.key}:${opt.t}` : '';
+        })
+        .filter(Boolean)
+        .join(' · ');
+    }
+
+    function inquiryWaText(score, payload) {
+      const bits = [
+        `Hi SK Immigration — ${meta.title} inquiry after eligibility check (score ${score}).`,
+        `Name: ${payload.name}`,
+        `Phone: ${payload.phone}`,
+        payload.email ? `Email: ${payload.email}` : '',
+        payload.city ? `City: ${payload.city}` : '',
+        payload.message ? `Note: ${payload.message}` : '',
+        'Please contact me within 2 working days to start my process.',
+      ].filter(Boolean);
+      return bits.join('\n');
+    }
+
+    function bindResultChrome(score) {
+      document.getElementById('startRedo')?.addEventListener('click', () => {
+        step = 0;
+        inquiryDone = false;
+        inquiryName = '';
+        inquiryFallback = false;
+        Object.keys(answers).forEach((k) => delete answers[k]);
+        render();
+        root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('startLead')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const msg = document.getElementById('startMsg');
+        const btn = e.target.querySelector('button[type="submit"]');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Submitting…';
+        }
+        const name = String(fd.get('name') || '').trim();
+        const payload = {
+          name,
+          phone: String(fd.get('phone') || '').trim(),
+          email: String(fd.get('email') || '').trim(),
+          city: String(fd.get('city') || '').trim(),
+          message: String(fd.get('message') || '').trim(),
+          pathway: path,
+          score,
+          answers,
+          summary: summaryBits(),
+          source: 'pathway-start-inquiry',
+          intent: 'start_process',
+          sla: 'contact_within_2_working_days',
+        };
+
+        let saved = false;
+        try {
+          if (window.SalarAPI?.saveEligibilityLead) {
+            await SalarAPI.saveEligibilityLead(payload);
+            saved = true;
+          } else if (window.SalarAPI?.saveLead) {
+            await SalarAPI.saveLead('eligibility', payload);
+            saved = true;
+          }
+        } catch {
+          saved = false;
+        }
+
+        if (!saved) {
+          try {
+            localStorage.setItem(
+              'sk_pending_inquiry',
+              JSON.stringify({ ...payload, savedAt: new Date().toISOString() }),
+            );
+          } catch {
+            /* ignore */
+          }
+          inquiryFallback = true;
+          window.open(waLink(inquiryWaText(score, payload)), '_blank', 'noopener');
+        }
+
+        inquiryDone = true;
+        inquiryName = name;
+        render();
+        document.getElementById('startInquiry')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (msg) msg.className = 'start-msg';
+      });
+    }
+
     function render() {
       if (step >= questions.length) {
         const score = scoreAnswers(questions, answers);
         const vibe = band(score);
         const { strengths, gaps } = strengthsAndGaps(path, answers, questions);
-        const steps = nextSteps(path, score);
-        const summaryBits = questions
-          .map((q) => {
-            const opt = q.options.find((o) => o.v === answers[q.key]);
-            return opt ? `${q.key}:${opt.t}` : '';
-          })
-          .filter(Boolean)
-          .join(' · ');
+        const hints = prepHints(path, score);
+        const waHref = waLink(
+          `Hi SK Immigration — I completed the ${meta.title} eligibility check (score ${score}). I want to submit an inquiry and start my process.`,
+        );
 
         root.innerHTML = `
           <div class="start-card start-result" style="--start-accent:${meta.accent}">
@@ -437,7 +525,7 @@
               </div>
               <div>
                 <h2>${escapeHtml(vibe.label)}</h2>
-                <p class="start-result__lead">${escapeHtml(vibe.tone)} This is a counselling readiness check — not a visa promise. Embassies decide.</p>
+                <p class="start-result__lead">${escapeHtml(vibe.tone)} Counselling readiness only — not a visa promise. Embassies decide.</p>
               </div>
             </div>
             <div class="start-lists">
@@ -450,87 +538,102 @@
                 <ul>${(gaps.length ? gaps : ['Keep documents organised and stay honest on every form']).map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
               </div>
             </div>
-            <div class="start-steps" aria-label="Next steps">
-              ${steps
-                .map(
-                  (s, i) => `
+            <div class="start-prep" aria-label="How we prepare together">
+              <p class="start-prep__title">How top desks move next</p>
+              <div class="start-steps">
+                ${hints
+                  .map(
+                    (s, i) => `
+                  <div class="start-step">
+                    <span class="start-step__n">${i + 1}</span>
+                    <div><strong>${escapeHtml(s.t)}</strong><p>${escapeHtml(s.d)}</p></div>
+                  </div>`,
+                  )
+                  .join('')}
                 <div class="start-step">
-                  <span class="start-step__n">${i + 1}</span>
-                  <div><strong>${escapeHtml(s.t)}</strong><p>${escapeHtml(s.d)}</p></div>
-                </div>`,
-                )
-                .join('')}
+                  <span class="start-step__n">3</span>
+                  <div><strong>Human review</strong><p>Submit your inquiry — we contact you within 2 working days with a clear scope.</p></div>
+                </div>
+              </div>
             </div>
-            <div class="start-actions">
-              <a class="start-btn start-btn--gold" href="${meta.checklist}">Open checklist</a>
-              <a class="start-btn start-btn--wa" target="_blank" rel="noopener" href="${waLink(`Hi SK Immigration — I completed the ${meta.title} eligibility check (score ${score}). Please review.`)}">WhatsApp my result</a>
+
+            <section class="start-inquiry" id="startInquiry" aria-labelledby="start-inquiry-heading">
+              ${
+                inquiryDone
+                  ? `
+                <div class="start-inquiry__done">
+                  <p class="start-inquiry__badge">${inquiryFallback ? 'Almost there' : 'Inquiry received'}</p>
+                  <h3 id="start-inquiry-heading">Thank you${inquiryName ? `, ${escapeHtml(inquiryName.split(' ')[0])}` : ''}</h3>
+                  <p class="start-inquiry__lead">${
+                    inquiryFallback
+                      ? `We opened WhatsApp with your ${escapeHtml(meta.title.toLowerCase())} details so the desk can pick this up fast. Send the message — we aim to reply within <strong>2 working days</strong> and start with a written scope.`
+                      : `Your ${escapeHtml(meta.title.toLowerCase())} check is with our desk. We will contact you within <strong>2 working days</strong> to review your profile and start the process — with written fees before any payment.`
+                  }</p>
+                  <ol class="start-inquiry__timeline">
+                    <li><strong>Today</strong> — your readiness score and inquiry details are captured</li>
+                    <li><strong>Within 2 working days</strong> — counsellor contacts you (WhatsApp / phone / email)</li>
+                    <li><strong>Then</strong> — clear scope, checklist and next documents — no surprises</li>
+                  </ol>
+                  <div class="start-actions start-actions--tight">
+                    <a class="start-btn start-btn--wa" target="_blank" rel="noopener" href="${waHref}">${inquiryFallback ? 'Send WhatsApp inquiry' : 'Message us on WhatsApp'}</a>
+                    <a class="start-btn start-btn--ghost" href="${meta.checklist}">Open checklist while you wait</a>
+                  </div>
+                </div>`
+                  : `
+                <div class="start-inquiry__head">
+                  <p class="start-inquiry__badge">Start your process</p>
+                  <h3 id="start-inquiry-heading">Submit your inquiry</h3>
+                  <p class="start-inquiry__lead">Want SK to take this forward? Send your details. We contact you within <strong>2 working days</strong>, review this check, and begin with a written service scope — before you pay.</p>
+                </div>
+                <ul class="start-inquiry__promises">
+                  <li>Reply within 2 working days</li>
+                  <li>Human counsellor — not a bot dump</li>
+                  <li>Written fees before payment</li>
+                  <li>No visa guarantees — honest guidance</li>
+                </ul>
+                <form class="start-lead start-lead--inquiry" id="startLead">
+                  <div class="start-lead__row">
+                    <div>
+                      <label for="startName">Full name *</label>
+                      <input id="startName" name="name" required autocomplete="name" placeholder="As on your passport" />
+                    </div>
+                    <div>
+                      <label for="startPhone">WhatsApp / phone *</label>
+                      <input id="startPhone" name="phone" required autocomplete="tel" placeholder="+92 …" />
+                    </div>
+                  </div>
+                  <div class="start-lead__row">
+                    <div>
+                      <label for="startEmail">Email</label>
+                      <input id="startEmail" name="email" type="email" autocomplete="email" placeholder="Optional but helpful" />
+                    </div>
+                    <div>
+                      <label for="startCity">City</label>
+                      <input id="startCity" name="city" autocomplete="address-level2" placeholder="Where you are based" />
+                    </div>
+                  </div>
+                  <div class="start-lead__full">
+                    <label for="startMessage">Anything we should know?</label>
+                    <textarea id="startMessage" name="message" rows="3" placeholder="Destination, deadline, documents ready, previous refusal…"></textarea>
+                  </div>
+                  <button class="start-btn start-btn--gold start-btn--xl" type="submit">Submit inquiry — start my process</button>
+                  <p class="start-inquiry__sla">We aim to contact you within <strong>2 working days</strong>. Prefer chat now? Use WhatsApp below.</p>
+                  <div class="start-msg" id="startMsg" role="status"></div>
+                </form>`
+              }
+            </section>
+
+            <div class="start-actions start-actions--secondary">
+              <a class="start-btn start-btn--wa" target="_blank" rel="noopener" href="${waHref}">WhatsApp now</a>
+              <a class="start-btn start-btn--ghost" href="${meta.checklist}">Open checklist</a>
               <a class="start-btn start-btn--ghost" href="${meta.hub}">Pathway guide</a>
-              <button type="button" class="start-btn start-btn--ghost" id="startRedo">Retake</button>
+              <button type="button" class="start-btn start-btn--ghost" id="startRedo">Retake check</button>
             </div>
-            <form class="start-lead" id="startLead">
-              <p>Save your ${escapeHtml(meta.title.toLowerCase())} roadmap — free desk review</p>
-              <div class="start-lead__row">
-                <div>
-                  <label for="startName">Full name *</label>
-                  <input id="startName" name="name" required autocomplete="name" />
-                </div>
-                <div>
-                  <label for="startPhone">WhatsApp / phone *</label>
-                  <input id="startPhone" name="phone" required autocomplete="tel" />
-                </div>
-              </div>
-              <div style="margin-bottom:0.85rem">
-                <label for="startEmail">Email</label>
-                <input id="startEmail" name="email" type="email" autocomplete="email" />
-              </div>
-              <button class="start-btn start-btn--primary" type="submit" style="width:100%">Send my result to SK</button>
-              <div class="start-msg" id="startMsg" role="status"></div>
-            </form>
             <p class="start-foot">Guidance only. SK Immigration prepares files and explains requirements — we do not guarantee visas, admissions or attestation outcomes.</p>
           </div>
           <p class="start-switch">Wrong pathway? <a href="/start/">Choose another check</a></p>`;
 
-        document.getElementById('startRedo')?.addEventListener('click', () => {
-          step = 0;
-          Object.keys(answers).forEach((k) => delete answers[k]);
-          render();
-          root.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-
-        document.getElementById('startLead')?.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const fd = new FormData(e.target);
-          const msg = document.getElementById('startMsg');
-          try {
-            if (window.SalarAPI?.saveEligibilityLead) {
-              await SalarAPI.saveEligibilityLead({
-                name: fd.get('name'),
-                phone: fd.get('phone'),
-                email: fd.get('email'),
-                pathway: path,
-                score,
-                answers,
-                summary: summaryBits,
-                source: 'pathway-start',
-              });
-            } else if (window.SalarAPI?.saveLead) {
-              await SalarAPI.saveLead('eligibility', {
-                name: fd.get('name'),
-                phone: fd.get('phone'),
-                email: fd.get('email'),
-                pathway: path,
-                score,
-                answers,
-              });
-            }
-            msg.className = 'start-msg is-ok';
-            msg.textContent = 'Saved. We will review and contact you within working hours.';
-            e.target.reset();
-          } catch {
-            msg.className = 'start-msg is-err';
-            msg.textContent = 'Could not save online — WhatsApp us your result instead.';
-          }
-        });
+        bindResultChrome(score);
         return;
       }
 
