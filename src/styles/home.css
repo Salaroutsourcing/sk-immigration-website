@@ -6,7 +6,7 @@
   --home-ink: #0f172a;
   --home-muted: #5b6b7c;
   --home-line: rgba(15, 23, 42, 0.09);
-  --home-accent: #c9a227;
+  --home-accent: #ffbb03;
   background: #fff;
   color: var(--home-ink);
   overflow-x: clip;
@@ -24,13 +24,13 @@ html.dark .home-page {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  min-width: 10.5rem;
-  height: 3rem;
-  padding: 0 1.4rem;
-  border-radius: 8px;
+  min-width: 11rem;
+  height: 3.15rem;
+  padding: 0 1.55rem;
+  border-radius: 999px;
   font-size: 0.95rem;
-  font-weight: 650;
-  letter-spacing: 0.01em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
   transition:
     transform 0.22s ease,
@@ -53,20 +53,33 @@ html.dark .home-page {
 .home-btn--primary:hover {
   background: #0154cf;
   border-color: #0154cf;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow: 0 10px 22px rgba(1, 97, 239, 0.28);
+}
+
+.home-btn--gold {
+  color: #0a1b33;
+  background: var(--home-accent, #ffbb03);
+  border: 1px solid var(--home-accent, #ffbb03);
+}
+
+.home-btn--gold:hover {
+  background: #ffc933;
+  border-color: #ffc933;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(255, 187, 3, 0.35);
 }
 
 .home-btn--ghost {
   color: #fff;
   background: transparent;
-  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.45);
 }
 
 .home-btn--ghost:hover {
   border-color: #fff;
   background: rgba(255, 255, 255, 0.1);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .home-cta .home-btn--ghost {
@@ -102,9 +115,16 @@ html.dark .home-page {
 
 .home-section__head h2 {
   margin: 0 0 0.65rem;
-  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
   letter-spacing: -0.02em;
   line-height: 1.15;
+  font-weight: 800;
+}
+
+.home-section__head h2 span,
+.home-about__simple h2 span,
+.home-cta h2 span {
+  color: var(--home-accent);
 }
 
 .home-section__head p {
@@ -145,8 +165,8 @@ html.dark .home-page {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(105deg, rgba(7, 17, 31, 0.88) 0%, rgba(7, 17, 31, 0.62) 42%, rgba(7, 17, 31, 0.28) 100%),
-    linear-gradient(180deg, rgba(7, 17, 31, 0.45) 0%, rgba(7, 17, 31, 0.15) 35%, rgba(7, 17, 31, 0.78) 100%);
+    linear-gradient(105deg, rgba(5, 14, 28, 0.92) 0%, rgba(5, 14, 28, 0.72) 40%, rgba(5, 14, 28, 0.38) 100%),
+    linear-gradient(180deg, rgba(5, 14, 28, 0.55) 0%, rgba(5, 14, 28, 0.2) 35%, rgba(5, 14, 28, 0.82) 100%);
 }
 
 .home-hero__inner {
@@ -158,19 +178,20 @@ html.dark .home-page {
 }
 
 .home-hero__brand {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.85rem;
   font-family: var(--font-heading);
-  font-size: clamp(1.25rem, 2.8vw, 1.7rem);
-  font-weight: 750;
-  letter-spacing: 0.01em;
-  color: #fff;
+  font-size: clamp(0.78rem, 1.4vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .home-hero__rule {
   display: block;
-  width: 3rem;
+  width: 4rem;
   height: 3px;
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
   background: var(--home-accent);
   border-radius: 99px;
   transform-origin: left center;
@@ -178,22 +199,28 @@ html.dark .home-page {
 }
 
 .home-hero__title {
-  margin: 0 0 0.9rem;
-  max-width: 16ch;
-  font-size: clamp(1.85rem, 4.4vw, 2.85rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+  margin: 0 0 1.1rem;
+  max-width: 11ch;
+  font-family: var(--font-heading);
+  font-size: clamp(2.35rem, 6.2vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  font-weight: 800;
+  text-transform: uppercase;
   color: #fff;
   text-wrap: balance;
 }
 
+.home-hero__title span {
+  color: var(--home-accent);
+}
+
 .home-hero__lead {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.75rem;
   max-width: 34rem;
-  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .home-hero__cta {
@@ -336,7 +363,7 @@ html.dark .home-path {
   font-size: 0.78rem;
   font-weight: 750;
   letter-spacing: 0.1em;
-  color: var(--sk-primary, #0161ef);
+  color: var(--home-accent);
 }
 
 .home-path h3 {
@@ -451,8 +478,9 @@ html.dark .home-process {
 
 .home-about__simple h2 {
   margin: 0 0 0.85rem;
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
   letter-spacing: -0.02em;
+  font-weight: 800;
 }
 
 .home-about__simple > p {
@@ -497,8 +525,9 @@ html.dark .home-process {
 
 .home-cta h2 {
   margin: 0 0 0.7rem;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
   letter-spacing: -0.02em;
+  font-weight: 800;
   color: #fff;
 }
 
