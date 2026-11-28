@@ -1,41 +1,25 @@
 ---
-import { HOME_GATEWAYS, ASSESSMENT_HREF } from '../../lib/home';
-
-const paths = HOME_GATEWAYS.slice(0, 4);
+import { ASSESSMENT_HREF } from '../../lib/home';
+import { SERVICE_CARDS } from '../../data/services';
+import ServiceCard from '../services/ServiceCard.astro';
 ---
 
 <section class="home-section home-paths reveal" id="pathways" aria-labelledby="paths-heading">
   <div class="home-section__head home-section__head--left">
     <p class="home-eyebrow">What do you need?</p>
-    <h2 id="paths-heading">Go straight to your <span>goal</span></h2>
+    <h2 id="paths-heading">Open the right <span>workspace</span></h2>
     <p>
-      Four clear doors. Open the one that matches your plan — or start with a free assessment if you are still deciding.
+      Four product pathways — pick one and move. Clear steps inside each card, written scope before you pay.
     </p>
   </div>
 
-  <ol class="home-paths__grid">
-    {
-      paths.map((item, i) => (
-        <li>
-          <a class="home-path" href={item.href}>
-            <span class="home-path__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-            <span class="home-path__go">
-              Continue
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-              </svg>
-            </span>
-          </a>
-        </li>
-      ))
-    }
-  </ol>
+  <div class="svc-grid home-svc-grid">
+    {SERVICE_CARDS.map((service, index) => <ServiceCard service={service} index={index} />)}
+  </div>
 
   <p class="home-paths__help">
-    Still exploring?
-    <a href={ASSESSMENT_HREF}>Start the free assessment</a>
-    — we point you to the right pathway.
+    Not sure which one?
+    <a href={ASSESSMENT_HREF}>Start free assessment</a>
+    — we route you to the right pathway.
   </p>
 </section>

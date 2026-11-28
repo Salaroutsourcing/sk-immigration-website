@@ -17,13 +17,10 @@ const inputClass =
     </label>
     <select class={inputClass} id="service" name="service" required>
       <option value="">— Select —</option>
-      <option value="study-visa">Study abroad</option>
-      <option value="visit-visa">Visit / travel</option>
-      <option value="ausbildung">Work / training</option>
-      <option value="company-registration">Company registration</option>
-      <option value="attestation">Document attestation</option>
-      <option value="appointments">Visa appointment / interview</option>
-      <option value="saudi-work">Saudi sponsor-driven visa</option>
+      <option value="study-visa">Study Visa</option>
+      <option value="visit-visa">Visit Visa</option>
+      <option value="business-visa">Business Visa</option>
+      <option value="attestation">Document Attestation</option>
       <option value="other">Other</option>
     </select>
   </div>
@@ -172,9 +169,9 @@ const inputClass =
 
   function syncExtras() {
     const value = service?.value || '';
-    saudiExtra?.classList.toggle('hidden', value !== 'saudi-work');
-    studyExtra?.classList.toggle('hidden', value !== 'study-visa' && value !== 'ausbildung');
-    companyExtra?.classList.toggle('hidden', value !== 'company-registration');
+    saudiExtra?.classList.add('hidden');
+    studyExtra?.classList.toggle('hidden', value !== 'study-visa');
+    companyExtra?.classList.toggle('hidden', value !== 'business-visa');
   }
 
   service?.addEventListener('change', syncExtras);

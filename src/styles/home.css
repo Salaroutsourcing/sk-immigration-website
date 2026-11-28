@@ -324,80 +324,8 @@ html.dark .home-trust {
 /* Clear pathways                                                             */
 /* -------------------------------------------------------------------------- */
 
-.home-paths__grid {
-  display: grid;
-  gap: 0.9rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.home-path {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  height: 100%;
-  padding: 1.35rem 1.25rem 1.2rem;
-  border: 1px solid var(--home-line);
-  background: #fff;
-  text-decoration: none;
-  color: inherit;
-  transition:
-    border-color 0.22s ease,
-    transform 0.22s ease,
-    box-shadow 0.22s ease;
-}
-
-html.dark .home-path {
-  background: rgba(15, 23, 42, 0.55);
-}
-
-.home-path:hover {
-  border-color: rgba(1, 97, 239, 0.35);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
-}
-
-.home-path__n {
-  font-family: var(--font-heading);
-  font-size: 0.78rem;
-  font-weight: 750;
-  letter-spacing: 0.1em;
-  color: var(--home-accent);
-}
-
-.home-path h3 {
-  margin: 0;
-  font-size: 1.08rem;
-  line-height: 1.3;
-}
-
-.home-path p {
-  margin: 0;
-  flex: 1;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: var(--home-muted);
-}
-
-.home-path__go {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  margin-top: 0.35rem;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--sk-primary, #0161ef);
-}
-
-.home-path__go svg {
-  width: 15px;
-  height: 15px;
-  transition: transform 0.22s ease;
-}
-
-.home-path:hover .home-path__go svg {
-  transform: translateX(3px);
+.home-svc-grid {
+  margin-top: 0.25rem;
 }
 
 .home-paths__help {
@@ -611,10 +539,6 @@ html.dark .home-process {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .home-paths__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .home-process__list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.75rem;
@@ -625,21 +549,15 @@ html.dark .home-process {
   .home-hero__inner {
     padding: 8rem 0 4.25rem;
   }
-
-  .home-paths__grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home-hero__media img,
   .home-hero__rule,
-  .home-path,
   .home-btn {
     animation: none !important;
   }
 
-  .home-path:hover,
   .home-btn:hover {
     transform: none;
   }

@@ -1,6 +1,6 @@
 /**
- * Services page structured data.
- * Meanings and disclaimers stay aligned with HOME_SERVICES — no invented outcomes.
+ * Services catalog — Study, Visit, Business, Documents only.
+ * Meanings stay aligned with HOME_SERVICES — no invented outcomes.
  */
 import { HOME_SERVICES } from '../lib/home';
 
@@ -71,87 +71,60 @@ export interface ServiceCardData {
   cta: string;
   accent: ServiceAccent;
   category: string;
-  icon: 'graduation' | 'briefcase' | 'passport' | 'document' | 'calendar' | 'shield';
+  icon: 'graduation' | 'briefcase' | 'passport' | 'document' | 'calendar' | 'shield' | 'building' | 'plane';
   notice?: string;
 }
 
 const study = byId('study');
-const work = byId('ausbildung');
 const visit = byId('visit');
+const business = byId('business');
 const docs = byId('attestation');
-const appointments = byId('appointments');
-const saudi = byId('saudi');
 
+/** Primary product surface — four clear software-style pathways. */
 export const SERVICE_CARDS: ServiceCardData[] = [
   {
     id: study.id,
-    title: study.title,
+    title: 'Study Visa',
     description: study.description,
     features: study.benefits,
     href: study.href,
-    cta: study.cta,
+    cta: 'Open Study Visa',
     accent: 'blue',
     category: 'Education',
     icon: 'graduation',
   },
   {
-    id: work.id,
-    title: work.title,
-    description: work.description,
-    features: work.benefits,
-    href: work.href,
-    cta: work.cta,
-    accent: 'teal',
-    category: 'Career pathways',
-    icon: 'briefcase',
-    notice: 'We do not promise employment or placement.',
-  },
-  {
     id: visit.id,
-    title: visit.title,
+    title: 'Visit Visa',
     description: visit.description,
     features: visit.benefits,
     href: visit.href,
-    cta: visit.cta,
+    cta: 'Open Visit Visa',
     accent: 'purple',
     category: 'Travel',
     icon: 'passport',
   },
   {
+    id: business.id,
+    title: 'Business Visa',
+    description: business.description,
+    features: business.benefits,
+    href: business.href,
+    cta: 'Open Business Visa',
+    accent: 'indigo',
+    category: 'Business',
+    icon: 'building',
+  },
+  {
     id: docs.id,
-    title: docs.title,
+    title: 'Document Attestation',
     description: docs.description,
     features: docs.benefits,
     href: docs.href,
-    cta: docs.cta,
+    cta: 'Open Attestation',
     accent: 'orange',
-    category: 'Legalization',
+    category: 'Documents',
     icon: 'document',
-  },
-  {
-    id: appointments.id,
-    title: appointments.title,
-    description: appointments.description,
-    features: appointments.benefits,
-    href: appointments.href,
-    cta: appointments.cta,
-    accent: 'violet',
-    category: 'Process support',
-    icon: 'calendar',
-    notice: 'Appointment availability cannot be guaranteed.',
-  },
-  {
-    id: saudi.id,
-    title: saudi.title,
-    description: saudi.description,
-    features: saudi.benefits,
-    href: saudi.href,
-    cta: saudi.cta,
-    accent: 'emerald',
-    category: 'Sponsor-driven',
-    icon: 'shield',
-    notice:
-      'We only assist when a sponsor in Saudi Arabia has already initiated the process. We do not offer, arrange or sell jobs in Saudi Arabia.',
   },
 ];
 
@@ -163,55 +136,45 @@ export interface OrbitNode {
   href: string;
   accent: ServiceAccent;
   icon: ServiceCardData['icon'] | 'home';
-  position: 'study' | 'work' | 'settle' | 'saudi' | 'visit';
+  position: 'study' | 'work' | 'settle' | 'visit';
 }
 
 export const ORBIT_NODES: OrbitNode[] = [
   {
     id: 'study',
     title: 'Study',
-    sub: 'Visa & Admissions',
-    em: 'Achieve your academic goals with the right guidance.',
+    sub: 'Visa & admissions',
+    em: 'University pathways with clear file steps.',
     href: '/study-visa/',
     accent: 'blue',
     icon: 'graduation',
     position: 'study',
   },
   {
-    id: 'work',
-    title: 'Work',
-    sub: 'Visa & Employment',
-    em: 'Explore global career opportunities and build your future.',
-    href: '/work-permit/',
-    accent: 'teal',
-    icon: 'briefcase',
+    id: 'business',
+    title: 'Business',
+    sub: 'Visa guidance',
+    em: 'Business travel and company documentation.',
+    href: '/business-registration/',
+    accent: 'indigo',
+    icon: 'building',
     position: 'work',
   },
   {
-    id: 'settle',
-    title: 'Settle',
-    sub: 'PR & Immigration',
-    em: 'Permanent residency and settlement solutions made easy.',
-    href: '/contact/',
-    accent: 'indigo',
-    icon: 'home',
+    id: 'docs',
+    title: 'Documents',
+    sub: 'Attestation',
+    em: 'MOFA, apostille and embassy sequences.',
+    href: '/document-services/',
+    accent: 'orange',
+    icon: 'document',
     position: 'settle',
-  },
-  {
-    id: 'saudi',
-    title: 'Saudi',
-    sub: 'Visa Services',
-    em: 'Specialized support for Saudi visa applications.',
-    href: '/saudi-visa/saudi-visa-processing-pakistan/',
-    accent: 'teal',
-    icon: 'shield',
-    position: 'saudi',
   },
   {
     id: 'visit',
     title: 'Visit',
-    sub: 'Visa & Travel',
-    em: 'Visit family and explore new destinations with ease.',
+    sub: 'Visa & travel',
+    em: 'Tourist and family visit file prep.',
     href: '/visit-visa/',
     accent: 'purple',
     icon: 'passport',
@@ -221,23 +184,23 @@ export const ORBIT_NODES: OrbitNode[] = [
 
 export const TRUST_PILLARS = [
   {
-    title: 'Trusted & Secure',
-    text: 'Clear scope, written fees, and careful handling of your documents.',
+    title: 'Clear scope',
+    text: 'Every engagement starts with written fees and a defined checklist.',
     icon: 'lock' as const,
   },
   {
-    title: 'Expert Guidance',
-    text: 'Professional pathway advice tailored to your goal and file.',
+    title: 'Expert guidance',
+    text: 'Pathway advice tailored to your destination and documents.',
     icon: 'guidance' as const,
   },
   {
-    title: 'Fast & Reliable',
-    text: 'Organized remote support with prompt, structured communication.',
+    title: 'Fast & organised',
+    text: 'Remote support with structured steps — more software, less brochure.',
     icon: 'bolt' as const,
   },
   {
-    title: 'Global Reach',
-    text: 'Study, work, visit, and sponsor-driven Saudi processing — online.',
+    title: 'Global desks',
+    text: 'Study, visit, business and attestation — online by default.',
     icon: 'globe' as const,
   },
 ];

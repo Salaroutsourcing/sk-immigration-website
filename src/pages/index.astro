@@ -8,14 +8,15 @@ import Process from '../components/home/Process.astro';
 import FinalCta from '../components/home/FinalCta.astro';
 import AiCitation from '../components/home/AiCitation.astro';
 import '../styles/home.css';
+import '../styles/services.css';
 ---
 
 <BaseLayout
   title="Digital Immigration Services | SK Immigration — Pakistan, UAE, Saudi, Nepal, Bangladesh"
-  description="Digital immigration desk with offices in Pakistan, Saudi Arabia, Dubai, Nepal and Bangladesh. Study visas, Ausbildung, visit files and attestation. Written fees. Embassies decide — no visa guarantees. SECP CUIN 0304985."
+  description="Digital immigration desk with offices in Pakistan, Saudi Arabia, Dubai, Nepal and Bangladesh. Study visas, visit visas, business visa guidance and document attestation. Written fees. Embassies decide — no visa guarantees. SECP CUIN 0304985."
   canonical="/"
   schemaVariant="local"
-  keywords="digital immigration services, study visa consultant Pakistan, immigration consultant Dubai, immigration consultant Saudi Arabia, study visa consultant Nepal, study visa consultant Bangladesh, Germany study visa, Ausbildung, SK Immigration Services"
+  keywords="digital immigration services, study visa consultant Pakistan, visit visa Pakistan, business visa guidance, document attestation, immigration consultant Dubai, study visa consultant Nepal, SK Immigration Services"
   page="home"
 >
   <div class="home-page">
@@ -30,6 +31,16 @@ import '../styles/home.css';
 </BaseLayout>
 
 <script>
+  document.querySelectorAll('[data-svc-card]').forEach((card) => {
+    const el = card as HTMLElement;
+    el.addEventListener('pointermove', (event) => {
+      const e = event as PointerEvent;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mouse-x', `${e.clientX - r.left}px`);
+      el.style.setProperty('--mouse-y', `${e.clientY - r.top}px`);
+    });
+  });
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) {
     const items = document.querySelectorAll('.reveal');
