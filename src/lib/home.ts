@@ -4,13 +4,14 @@
  */
 import { BUSINESS, CONTACT, SOCIAL } from './config';
 
-export const ASSESSMENT_HREF = '/contact/';
+export const ASSESSMENT_HREF = '/start/';
 export const FINDER_HREF = '/fasttrack/';
 export const TOOLS_HREF = '/tools/';
 export const WHATSAPP_HREF = CONTACT.whatsappLink;
 export const SERVICES_HREF = '/services/';
 export const BUSINESS_HREF = '/business-registration/';
 export const HOW_IT_WORKS_HREF = '/how-it-works/';
+export const START_HREF = '/start/';
 
 export const TRUST_ITEMS = [
   {
@@ -45,32 +46,32 @@ export const HOME_GATEWAYS = [
   {
     title: 'Study Visa',
     description: 'University shortlisting, SOP guidance, and study-visa file preparation.',
-    href: '/study-visa/',
-    cta: 'Open Study Visa',
+    href: '/start/study/',
+    cta: 'Check study eligibility',
     icon: 'graduation' as const,
     accent: 'blue' as const,
   },
   {
     title: 'Visit Visa',
     description: 'Structured preparation for tourist and family visit applications.',
-    href: '/visit-visa/',
-    cta: 'Open Visit Visa',
+    href: '/start/visit/',
+    cta: 'Check visit eligibility',
     icon: 'plane' as const,
     accent: 'purple' as const,
   },
   {
     title: 'Business Visa',
     description: 'Business travel files and company documentation guidance.',
-    href: '/business-registration/',
-    cta: 'Open Business Visa',
+    href: '/start/business/',
+    cta: 'Check business eligibility',
     icon: 'building' as const,
     accent: 'indigo' as const,
   },
   {
     title: 'Document Attestation',
     description: 'MOFA, apostille and embassy legalization pathways — sequenced clearly.',
-    href: '/document-services/',
-    cta: 'Open Attestation',
+    href: '/start/attestation/',
+    cta: 'Check attestation readiness',
     icon: 'document' as const,
     accent: 'orange' as const,
   },
@@ -131,29 +132,29 @@ export const PATHWAYS = [
   {
     title: 'Study Visa',
     description: 'University admissions, study pathway guidance and visa file preparation.',
-    cta: 'Open Study Visa',
-    href: '/study-visa/',
+    cta: 'Check study eligibility',
+    href: '/start/study/',
     image: '/assets/hubs/study-visa.svg',
   },
   {
     title: 'Visit Visa',
     description: 'Tourist and family visit preparation for legitimate temporary travel.',
-    cta: 'Open Visit Visa',
-    href: '/visit-visa/',
+    cta: 'Check visit eligibility',
+    href: '/start/visit/',
     image: '/assets/hubs/appointments.svg',
   },
   {
     title: 'Business Visa',
     description: 'Business travel files and company documentation guidance.',
-    cta: 'Open Business Visa',
-    href: BUSINESS_HREF,
+    cta: 'Check business eligibility',
+    href: '/start/business/',
     image: '/assets/hubs/company-registration.svg',
   },
   {
     title: 'Document Attestation',
     description: 'MOFA, apostille and embassy legalization pathways.',
-    cta: 'Open Attestation',
-    href: '/document-services/',
+    cta: 'Check attestation readiness',
+    href: '/start/attestation/',
     image: '/assets/hubs/attestation-legal.svg',
   },
 ] as const;
@@ -181,8 +182,8 @@ export const HOME_SERVICES = [
       'Visa file organization',
       'Interview preparation',
     ],
-    cta: 'Explore Study Services',
-    href: '/study-visa/',
+    cta: 'Check study eligibility',
+    href: '/start/study/',
     image: '/assets/services/student-visa.svg',
     featured: false,
   },
@@ -199,8 +200,8 @@ export const HOME_SERVICES = [
       'Application preparation',
       'Interview preparation where applicable',
     ],
-    cta: 'Open Visit Visa',
-    href: '/visit-visa/',
+    cta: 'Check visit eligibility',
+    href: '/start/visit/',
     image: '/assets/services/visit-visa.svg',
     featured: false,
   },
@@ -225,8 +226,8 @@ export const HOME_SERVICES = [
       'Company registration does not automatically provide immigration status, residency or a visa.',
       'Each jurisdiction has its own rules. We explain the process and support documentation; authorities decide.',
     ],
-    cta: 'Open Business Visa',
-    href: BUSINESS_HREF,
+    cta: 'Check business eligibility',
+    href: '/start/business/',
     image: '/assets/hubs/company-registration.svg',
     featured: true,
   },
@@ -242,8 +243,8 @@ export const HOME_SERVICES = [
       'Apostille guidance where applicable',
       'Embassy-related document prep',
     ],
-    cta: 'Open Attestation',
-    href: '/document-services/',
+    cta: 'Check attestation readiness',
+    href: '/start/attestation/',
     image: '/assets/services/document-attestation.svg',
     featured: false,
   },
@@ -253,7 +254,7 @@ export const PROCESS_STEPS = [
   {
     n: '01',
     title: 'Tell us your goal',
-    text: 'Complete a short assessment or contact us online.',
+    text: 'Run a free eligibility check — or contact us online.',
   },
   {
     n: '02',

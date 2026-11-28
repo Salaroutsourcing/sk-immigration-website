@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PATHWAY_META, PATHWAY_ORDER, type PathwayId } from '../../data/pathway-quiz';
+import '../../styles/start.css';
+
+export function getStaticPaths() {
+  return PATHWAY_ORDER.map((pathway) => ({ params: { pathway } }));
+}
+
+const pathway = Astro.params.pathway as PathwayId;
+const meta = PATHWAY_META[pathway];
+
+const title = `${meta.title} eligibility check | SK Immigration`;
+const description = `${meta.lead} Free readiness check for ${meta.title.toLowerCase()} — guidance only, authorities decide.`;
+const canonical = `/start/${pathway}/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: `SK ${meta.title} Eligibility Check`,
+  url: `https://immigration.salaroutsourcing.com${canonical}`,
+  applicationCategory: 'BusinessApplication',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'PKR' },
+  description,
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} page="tools">
+  <div class="start-page">
+    <div class="start-wrap">
+      <header class="start-hero">
+        <p class="start-hero__brand">SK Immigration Services</p>
+        <span class="start-hero__rule" aria-hidden="true"></span>
+        <h1>
+          Check your <span style={`color:${meta.accent}`}>{meta.short.toLowerCase()}</span> readiness
+        </h1>
+        <p>{meta.lead}</p>
+        <ul class="start-trust">
+          <li>Free · ~2 minutes</li>
+          <li>You do the check yourself</li>
+          <li>Written next steps</li>
+          <li>No visa promise</li>
+        </ul>
+      </header>
+      <div id="startRoot" data-path={pathway}></div>
+    </div>
+  </div>
+
+  <Fragment slot="scripts">
+    <script is:inline src="/assets/js/config.js"></script>
+    <script is:inline src="/assets/js/api.js"></script>
+    <script is:inline src="/assets/js/pathway-start.js"></script>
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', () => {
+        const root = document.getElementById('startRoot');
+        const path = root && root.getAttribute('data-path');
+        if (path && window.SKPathwayStart) window.SKPathwayStart.mount('#startRoot', path);
+      });
+    </script>
+  </Fragment>
+</BaseLayout>

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PATHWAY_META, PATHWAY_ORDER, startHref } from '../../data/pathway-quiz';
+import '../../styles/start.css';
+
+const title = 'Check your eligibility | SK Immigration';
+const description =
+  'Pick Study, Visit, Business or Document Attestation — then complete a short eligibility check. Clear next steps. No visa promises.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'SK Immigration Eligibility Start',
+  url: 'https://immigration.salaroutsourcing.com/start/',
+  applicationCategory: 'BusinessApplication',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'PKR' },
+  description,
+};
+---
+
+<BaseLayout title={title} description={description} canonical="/start/" jsonLd={jsonLd} page="tools">
+  <div class="start-page">
+    <div class="start-wrap start-wrap--wide">
+      <header class="start-hero">
+        <p class="start-hero__brand">SK Immigration Services</p>
+        <span class="start-hero__rule" aria-hidden="true"></span>
+        <h1>
+          Start with a <span>real check</span>
+        </h1>
+        <p>
+          Pick one pathway. Answer a few questions. See your readiness score and the next honest step — before you pay
+          anyone.
+        </p>
+        <ul class="start-trust">
+          <li>Study · Visit · Business · Documents</li>
+          <li>Product-style steps</li>
+          <li>Human review available</li>
+        </ul>
+      </header>
+      <div class="start-paths">
+        {
+          PATHWAY_ORDER.map((id) => {
+            const p = PATHWAY_META[id];
+            return (
+              <a class="start-path" href={startHref(id)} style={`--path-accent:${p.accent}`}>
+                <span class="start-path__badge">{p.eyebrow}</span>
+                <h2 class="start-path__title">{p.title}</h2>
+                <p class="start-path__lead">{p.lead}</p>
+                <span class="start-path__cta">Start check →</span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</BaseLayout>

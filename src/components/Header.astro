@@ -16,7 +16,7 @@ function isActive(href: string) {
   if (href === '/tools/') {
     return (
       path.startsWith('/tools/') ||
-      ['/fasttrack/', '/course-finder/', '/scholarships/', '/english/', '/tracker/', '/sop-builder/', '/interview/', '/pre-departure/', '/eligibility/', '/checklist/', '/calculator/', '/compare/', '/cv-builder/'].some(
+      ['/start/', '/fasttrack/', '/course-finder/', '/scholarships/', '/english/', '/tracker/', '/sop-builder/', '/interview/', '/pre-departure/', '/eligibility/', '/checklist/', '/calculator/', '/compare/', '/cv-builder/'].some(
         (p) => path === p || path.startsWith(p),
       )
     );
