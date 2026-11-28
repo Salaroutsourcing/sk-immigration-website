@@ -9,7 +9,7 @@ export const SITE = {
   legalName: CORE.legalName,
   tagline: CORE.tagline,
   description:
-    'Digital immigration desk with offices in Pakistan, Saudi Arabia, the UAE, Nepal and Bangladesh. Study visas, Ausbildung, visit files, attestation and company documentation — online by default. Embassies decide. No visa guarantees.',
+    'Digital immigration desk with offices in Pakistan, Saudi Arabia, the UAE, Nepal and Bangladesh. Study visas, visit visas, business visa guidance and document attestation — online by default. Embassies decide. No visa guarantees.',
   url: CORE.url,
   ogImage: CORE.defaultOg,
   logo: CORE.logo,
@@ -74,11 +74,9 @@ export const FOOTER_LINKS = {
   ],
   services: [
     { label: 'Study Visa', href: '/study-visa/' },
-    { label: 'Germany Ausbildung & EU Opportunity Card', href: '/work-permit/' },
-    { label: 'Visit & Tourist Visa', href: '/visit-visa/' },
-    { label: 'Company Registration', href: '/business-registration/' },
+    { label: 'Visit Visa', href: '/visit-visa/' },
+    { label: 'Business Visa', href: '/business-registration/' },
     { label: 'Document Attestation', href: '/document-services/' },
-    { label: 'Visa Appointments', href: '/visa-appointment/' },
   ],
   legal: [
     { label: 'Privacy Policy', href: '/privacy/' },
@@ -90,7 +88,7 @@ export const FOOTER_LINKS = {
 
 export const SERVICE_HUBS = [
   {
-    title: 'Study Visa & Global Admissions',
+    title: 'Study Visa',
     badge: 'Higher Education',
     image: '/assets/hubs/study-visa.svg',
     alt: 'Study visa admissions for Germany, UK, Canada, Italy, and Europe',
@@ -100,28 +98,8 @@ export const SERVICE_HUBS = [
     href: '/study-visa/',
   },
   {
-    title: 'Germany Ausbildung & Opportunity Card',
-    badge: 'Guidance, not placement',
-    image: '/assets/hubs/ausbildung-work.svg',
-    alt: 'Germany Ausbildung vocational training guidance',
-    description:
-      'Pathway guidance, CV/document preparation and visa-file support for vocational training and European opportunity routes. We do not promise employment or placement.',
-    tags: ['Ausbildung', 'Goethe B1/B2', 'Work Permit'],
-    href: '/work-permit/',
-  },
-  {
-    title: 'Saudi Visa Processing',
-    badge: 'Sponsor-driven cases only',
-    image: '/assets/hubs/saudi-visa.svg',
-    alt: 'Saudi visa processing for sponsor-driven cases',
-    description:
-      'Document and processing support when a legitimate sponsor in Saudi Arabia has already initiated the visa process. We do not offer, arrange or sell jobs.',
-    tags: ['Sponsor-driven', 'Enjaz', 'Musaned', 'BEOE'],
-    href: '/saudi-visa/saudi-visa-processing-pakistan/',
-  },
-  {
-    title: 'Visit & Tourist Visas',
-    badge: 'Tourism & Business',
+    title: 'Visit Visa',
+    badge: 'Tourism & Family',
     image: '/assets/hubs/appointments.svg',
     alt: 'Visit and tourist visas for UK, USA, Schengen, and Dubai',
     description:
@@ -130,33 +108,23 @@ export const SERVICE_HUBS = [
     href: '/visit-visa/',
   },
   {
-    title: 'Document Attestation & Legalization',
+    title: 'Business Visa',
+    badge: 'Travel & Company docs',
+    image: '/assets/hubs/company-registration.svg',
+    alt: 'Business visa and company documentation guidance',
+    description:
+      'Business travel file preparation plus company documentation support for international entrepreneurs.',
+    tags: ['Business travel', 'Company docs', 'Written scope'],
+    href: '/business-registration/',
+  },
+  {
+    title: 'Document Attestation',
     badge: 'MOFA · HEC · Apostille',
     image: '/assets/hubs/attestation-legal.svg',
     alt: 'Document attestation, MOFA, Apostille, Musadaqa, and QVP',
     description:
-      'MOFA attestation, HEC degree verification, Apostille, Musadaqa, and QVP equivalence for study and work files.',
+      'MOFA attestation, HEC degree verification, Apostille, Musadaqa, and QVP equivalence guidance.',
     tags: ['MOFA', 'Musadaqa', 'Apostille', 'IBCC / QVP'],
     href: '/document-services/',
-  },
-  {
-    title: 'Visa Appointments Desk',
-    badge: 'Embassy & Facilitator Support',
-    image: '/assets/hubs/guides-insights.svg',
-    alt: 'Visa appointment booking and interview coaching',
-    description:
-      'Slot monitoring for VFS Global, Gerry’s FMC, TLScontact, BLS, and embassy portals, plus mock interview prep.',
-    tags: ['VFS Global', 'Gerry’s FMC', 'TLS', 'Mock Interview'],
-    href: '/visa-appointment/',
-  },
-  {
-    title: 'Company & Business Registration',
-    badge: 'New · International',
-    image: '/assets/hubs/company-registration.svg',
-    alt: 'International company formation and documentation support',
-    description:
-      'Remote company formation and documentation support for entrepreneurs in the United States, United Kingdom, Canada, Australia, and selected European jurisdictions.',
-    tags: ['Company Formation', 'Documentation', 'Expansion'],
-    href: '/business-registration/',
   },
 ] as const;
