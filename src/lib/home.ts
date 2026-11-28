@@ -40,7 +40,7 @@ export const TRUST_ITEMS = [
   },
 ] as const;
 
-/** Compact home gateways — not the full Services catalog. */
+/** Compact home gateways — four doors, not the full Services catalog. */
 export const HOME_GATEWAYS = [
   {
     title: 'Study Visa & Admissions',
@@ -51,7 +51,7 @@ export const HOME_GATEWAYS = [
     accent: 'blue' as const,
   },
   {
-    title: 'Work & Training Pathways',
+    title: 'Work & Ausbildung',
     description: 'Ausbildung and opportunity-card guidance. We do not promise jobs or placement.',
     href: '/work-permit/',
     cta: 'Learn more',
@@ -67,20 +67,12 @@ export const HOME_GATEWAYS = [
     accent: 'purple' as const,
   },
   {
-    title: 'Settlement Guidance',
-    description: 'Honest advice on residency pathways. Authorities decide every status outcome.',
-    href: '/contact/',
-    cta: 'Talk to us',
-    icon: 'home' as const,
-    accent: 'orange' as const,
-  },
-  {
-    title: 'Business Setup & Registration',
-    description: 'Company formation support abroad. Registration is not a visa or residency.',
-    href: BUSINESS_HREF,
+    title: 'Document Attestation',
+    description: 'MOFA, apostille and embassy legalization pathways — sequenced honestly.',
+    href: '/document-services/',
     cta: 'Learn more',
-    icon: 'building' as const,
-    accent: 'indigo' as const,
+    icon: 'document' as const,
+    accent: 'orange' as const,
   },
 ] as const;
 

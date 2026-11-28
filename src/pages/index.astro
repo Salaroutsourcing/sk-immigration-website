@@ -2,9 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
 import TrustStrip from '../components/home/TrustStrip.astro';
-import Identification from '../components/home/Identification.astro';
-import SkLive from '../components/home/SkLive.astro';
 import WhoWeAre from '../components/home/WhoWeAre.astro';
+import Identification from '../components/home/Identification.astro';
+import Process from '../components/home/Process.astro';
+import SkLive from '../components/home/SkLive.astro';
 import FinalCta from '../components/home/FinalCta.astro';
 import '../styles/home.css';
 ---
@@ -20,18 +21,17 @@ import '../styles/home.css';
   <div class="home-page">
     <Hero />
     <TrustStrip />
-    <Identification />
-    <SkLive />
     <WhoWeAre />
+    <Identification />
+    <Process />
+    <SkLive />
     <FinalCta />
   </div>
 </BaseLayout>
 
 <script>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) {
-    document.querySelectorAll('.dest-plane animateMotion').forEach((el) => el.remove());
-  } else {
+  if (!reduce) {
     const items = document.querySelectorAll('.reveal');
     items.forEach((el) => el.classList.add('is-pending'));
     const io = new IntersectionObserver(

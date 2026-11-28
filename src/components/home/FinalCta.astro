@@ -2,18 +2,15 @@
 import { ASSESSMENT_HREF, WHATSAPP_HREF } from '../../lib/home';
 ---
 
-<section class="dest-convert" id="start" aria-labelledby="home-cta-heading">
-  <div class="dest-convert__inner">
-    <div class="dest-convert__brand">
-      <img src="/assets/img/sk-logo.png" alt="" width="44" height="44" />
-      <p>
-        <strong id="home-cta-heading">Let’s start your journey</strong>
-        <span>Registered in Rawalpindi. Free first assessment — written scope before any paid work.</span>
-      </p>
-    </div>
-    <div class="dest-convert__actions">
-      <a class="sk-btn sk-btn--primary" href={ASSESSMENT_HREF}>Start Assessment →</a>
-      <a class="sk-btn sk-btn--ghost" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+<section class="home-cta" id="start" aria-labelledby="home-cta-heading">
+  <div class="home-cta__inner">
+    <h2 id="home-cta-heading">Ready for an honest assessment?</h2>
+    <p>
+      Free first consultation. Written scope before any paid work. Embassies and authorities decide every visa outcome.
+    </p>
+    <div class="home-cta__actions">
+      <a class="home-btn home-btn--gold" href={ASSESSMENT_HREF}>Book free consultation</a>
+      <a class="home-btn home-btn--ghost" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </div>
   </div>
 </section>
