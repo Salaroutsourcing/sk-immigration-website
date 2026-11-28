@@ -1,14 +1,28 @@
 ---
-import { PROCESS_STEPS } from '../../lib/home';
-
-const steps = PROCESS_STEPS.slice(0, 4);
+const steps = [
+  {
+    n: '01',
+    title: 'Tell us your goal',
+    text: 'Study, visit, Ausbildung or attestation — share your profile and destination.',
+  },
+  {
+    n: '02',
+    title: 'Get a written roadmap',
+    text: 'Requirements, documents, fees and realistic timelines — before you pay.',
+  },
+  {
+    n: '03',
+    title: 'We prepare the file',
+    text: 'Checklists, forms and review support. Authorities make every final decision.',
+  },
+] as const;
 ---
 
 <section class="home-section home-process reveal" id="how-we-work" aria-labelledby="process-heading">
   <div class="home-section__head">
-    <p class="home-eyebrow">Process</p>
-    <h2 id="process-heading">How we work with you</h2>
-    <p>A calm, written path from first message to file support — no pressure tactics.</p>
+    <p class="home-eyebrow">How it works</p>
+    <h2 id="process-heading">Three calm steps</h2>
+    <p>No pressure. No hidden charges. Clear scope from the first message.</p>
   </div>
 
   <ol class="home-process__list">

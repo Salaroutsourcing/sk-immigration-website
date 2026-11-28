@@ -1,44 +1,24 @@
 ---
-import { SITE, CONTACT, BUSINESS } from '../../lib/config';
-import { WHY_PILLARS } from '../../lib/home';
+import { SITE, BUSINESS } from '../../lib/config';
 ---
 
 <section class="home-section home-about reveal" id="who-we-are" aria-labelledby="who-heading">
-  <div class="home-about__grid">
-    <div class="home-about__copy">
-      <p class="home-eyebrow">About SK Immigration</p>
-      <h2 id="who-heading">A registered consultancy — not a visa mill</h2>
-      <p>
-        {SITE.legalName} prepares study, visit, Ausbildung and attestation files from Rawalpindi, with appointment desks in Saudi Arabia, Dubai, Nepal and Bangladesh. Scope is written first. Authorities decide every outcome.
-      </p>
-      <ul class="home-about__badges">
-        <li>SECP CUIN {BUSINESS.cuin}</li>
-        <li>Founded 2020</li>
-        <li>{CONTACT.hours}</li>
-      </ul>
-      <a class="home-about__link" href="/about/">Company story →</a>
-    </div>
-
-    <aside class="home-about__panel">
-      <h3>Why clients stay with us</h3>
-      <ul>
-        {
-          WHY_PILLARS.map((item) => (
-            <li>
-              <strong>{item.title}</strong>
-              <span>{item.text}</span>
-            </li>
-          ))
-        }
-      </ul>
+  <div class="home-about__simple">
+    <p class="home-eyebrow">Why SK Immigration</p>
+    <h2 id="who-heading">A registered desk you can verify</h2>
+    <p>
+      {SITE.legalName} (CUIN {BUSINESS.cuin}) prepares study, visit, Ausbildung and attestation files from Rawalpindi — with appointment support across the UAE, Saudi Arabia, Nepal and Bangladesh. We write scope and fees first. We never sell visa guarantees.
+    </p>
+    <div class="home-about__actions">
+      <a class="home-about__link" href="/about/">About the company</a>
       <a
-        class="home-about__verify"
+        class="home-about__link"
         href={BUSINESS.secpVerifyUrl}
         target="_blank"
         rel="noopener noreferrer"
       >
         Verify on SECP LEAP ↗
       </a>
-    </aside>
+    </div>
   </div>
 </section>

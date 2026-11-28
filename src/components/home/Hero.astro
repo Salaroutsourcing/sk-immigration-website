@@ -1,14 +1,25 @@
 ---
 import { ASSESSMENT_HREF, SERVICES_HREF } from '../../lib/home';
+
+const destinations = [
+  'Germany',
+  'United Kingdom',
+  'Canada',
+  'Hungary',
+  'Poland',
+  'Italy',
+  'UAE',
+  'Saudi Arabia',
+] as const;
 ---
 
 <section class="home-hero" aria-labelledby="home-hero-heading">
   <div class="home-hero__media" aria-hidden="true">
     <img
-      src="/assets/img/hero-consult.jpg"
+      src="/assets/img/hero-campus.jpg"
       alt=""
-      width="1600"
-      height="900"
+      width="2000"
+      height="1310"
       fetchpriority="high"
       decoding="async"
     />
@@ -19,19 +30,28 @@ import { ASSESSMENT_HREF, SERVICES_HREF } from '../../lib/home';
     <p class="home-hero__brand">SK Immigration Services</p>
     <span class="home-hero__rule" aria-hidden="true"></span>
     <h1 id="home-hero-heading" class="home-hero__title">
-      Your trusted immigration partner
+      Clear guidance for study and visa pathways
     </h1>
     <p class="home-hero__lead">
-      SECP-registered guidance for study, visit, Ausbildung and attestation — written fees, official checklists, no visa promises.
+      SECP-registered consultancy. Written fees. Official checklists. Embassies decide — we prepare the file properly.
     </p>
     <div class="home-hero__cta">
-      <a class="home-btn home-btn--gold" href={ASSESSMENT_HREF}>
-        Free consultation
+      <a class="home-btn home-btn--primary" href={ASSESSMENT_HREF}>
+        Start free assessment
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
         </svg>
       </a>
-      <a class="home-btn home-btn--ghost" href={SERVICES_HREF}>View services</a>
+      <a class="home-btn home-btn--ghost" href="#pathways">Choose your path</a>
     </div>
+    <p class="home-hero__dest">
+      <span>Study destinations we prepare files for</span>
+      <span class="home-hero__dest-list" aria-label="Destinations">
+        {destinations.map((name) => <em>{name}</em>)}
+      </span>
+    </p>
+    <p class="home-hero__note">
+      <a href={SERVICES_HREF}>See all services</a>
+    </p>
   </div>
 </section>

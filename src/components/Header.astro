@@ -65,7 +65,7 @@ function isActive(href: string) {
           <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
         </svg>
       </button>
-      <a href={ASSESSMENT_HREF} class="sk-cta">Free consultation</a>
+      <a href={ASSESSMENT_HREF} class="sk-cta">Free assessment</a>
       <button
         type="button"
         class="sk-icon-btn sk-burger"
@@ -110,7 +110,7 @@ function isActive(href: string) {
         }
       </ul>
     </nav>
-    <a href={ASSESSMENT_HREF} class="sk-cta sk-cta--block">Free consultation</a>
+    <a href={ASSESSMENT_HREF} class="sk-cta sk-cta--block">Free assessment</a>
     <a href={CONTACT.whatsappLink} class="sk-drawer__wa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   </div>
 </div>
@@ -293,16 +293,16 @@ function isActive(href: string) {
     justify-content: center;
     height: 40px;
     padding: 0 1.1rem;
-    border-radius: 999px;
+    border-radius: 8px;
     font-size: 0.84rem;
     font-weight: 700;
-    color: #0b1f3a;
+    color: #fff;
     text-decoration: none;
     white-space: nowrap;
-    background: #d4a017;
+    background: var(--sk-primary, #0161ef);
   }
   .sk-cta:hover {
-    filter: brightness(1.05);
+    filter: brightness(1.06);
   }
   .sk-cta--block {
     display: flex;

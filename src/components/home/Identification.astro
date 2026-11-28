@@ -1,37 +1,41 @@
 ---
-import { HOME_GATEWAYS } from '../../lib/home';
+import { HOME_GATEWAYS, ASSESSMENT_HREF } from '../../lib/home';
 
-/** Four calm service doors — no rainbow accent cards. */
-const services = HOME_GATEWAYS.slice(0, 4);
+const paths = HOME_GATEWAYS.slice(0, 4);
 ---
 
-<section class="home-section home-services reveal" id="pathways" aria-labelledby="gateways-heading">
-  <div class="home-section__head">
-    <p class="home-eyebrow">Services</p>
-    <h2 id="gateways-heading">Clear pathways. Honest scope.</h2>
+<section class="home-section home-paths reveal" id="pathways" aria-labelledby="paths-heading">
+  <div class="home-section__head home-section__head--left">
+    <p class="home-eyebrow">Start here</p>
+    <h2 id="paths-heading">Choose one clear direction</h2>
     <p>
-      Study, training, visit visas and attestation — each with written fees before you pay. Embassies decide every outcome.
+      Pick the pathway that matches your goal. Each door opens a focused page — not a sales pitch.
     </p>
   </div>
 
-  <div class="home-services__grid">
+  <ol class="home-paths__grid">
     {
-      services.map((item) => (
-        <a class="home-service" href={item.href}>
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-          <span>
-            {item.cta}
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-            </svg>
-          </span>
-        </a>
+      paths.map((item, i) => (
+        <li>
+          <a class="home-path" href={item.href}>
+            <span class="home-path__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <span class="home-path__go">
+              Continue
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </span>
+          </a>
+        </li>
       ))
     }
-  </div>
+  </ol>
 
-  <p class="home-section__more">
-    <a href="/services/">See all services →</a>
+  <p class="home-paths__help">
+    Not sure which door fits?
+    <a href={ASSESSMENT_HREF}>Take the free assessment</a>
+    — we map the next step in writing.
   </p>
 </section>

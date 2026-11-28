@@ -1,22 +1,21 @@
 ---
-/**
- * Compact navy stats band — one trust signal, no card clutter.
- */
-const STATS = [
-  { value: 'SECP', label: 'CUIN 0304985' },
-  { value: '2020', label: 'Founded in Rawalpindi' },
-  { value: '5', label: 'Country desks' },
-  { value: '100%', label: 'Online-first support' },
+import { BUSINESS } from '../../lib/config';
+
+const FACTS = [
+  { label: 'SECP registered', value: `CUIN ${BUSINESS.cuin}` },
+  { label: 'Head office', value: 'Rawalpindi, Pakistan' },
+  { label: 'Support', value: 'Online-first · walk-in by appointment' },
+  { label: 'Promise', value: 'No visa guarantees' },
 ] as const;
 ---
 
-<section class="home-stats" aria-label="Company facts">
-  <ul class="home-stats__list">
+<section class="home-trust" aria-label="Trust facts">
+  <ul class="home-trust__list">
     {
-      STATS.map((item) => (
+      FACTS.map((item) => (
         <li>
-          <strong>{item.value}</strong>
           <span>{item.label}</span>
+          <strong>{item.value}</strong>
         </li>
       ))
     }
