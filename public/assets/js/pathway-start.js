@@ -394,6 +394,89 @@
     return max ? Math.round((total / max) * 100) : 0;
   }
 
+  function checklistUrl(country, type) {
+    const params = new URLSearchParams();
+    if (type) params.set('type', type);
+    if (country) params.set('country', country);
+    const q = params.toString();
+    return q ? `/checklist/?${q}` : '/checklist/';
+  }
+
+  /**
+   * Map quiz answers → specific pathway guide + checklist (not the generic hubs).
+   * Region picks use the strongest matching country page we publish.
+   */
+  function linksFor(path, answers) {
+    const meta = META[path];
+    const dest = answers.destination;
+    let hub = meta.hub;
+    let checklist = meta.checklist;
+
+    if (path === 'study') {
+      const map = {
+        eu: { hub: '/study-visa/germany-study-visa-pakistan/', country: 'de' },
+        uk: { hub: '/study-visa/uk-study-visa-pakistan/', country: 'gb' },
+        settler: { hub: '/study-visa/canada-study-visa-pakistan/', country: 'ca' },
+        asia: { hub: '/study-visa/malaysia-study-visa-pakistan/', country: 'my' },
+        open: { hub: '/study-visa/germany-study-visa-pakistan/', country: 'de' },
+      };
+      const hit = map[dest];
+      if (hit) {
+        hub = hit.hub;
+        checklist = checklistUrl(hit.country, 'study');
+      }
+    }
+
+    if (path === 'visit') {
+      const map = {
+        schengen: { hub: '/visit-visa/schengen-visit-visa-pakistan/', country: 'de' },
+        uk: { hub: '/visit-visa/uk-visit-visa-pakistan/', country: 'gb' },
+        usa: { hub: '/visit-visa/usa-visit-visa-pakistan/', country: null },
+        uae: { hub: '/visit-visa/dubai-visit-visa-pakistan/', country: 'ae' },
+        other: { hub: '/visit-visa/schengen-visit-visa-pakistan/', country: 'de' },
+      };
+      const hit = map[dest];
+      if (hit) {
+        hub = hit.hub;
+        checklist = checklistUrl(hit.country, 'visit');
+      }
+    }
+
+    if (path === 'business') {
+      // No country-specific business pages yet — deep-link visit checklists by market.
+      const map = {
+        eu: { hub: '/visit-visa/schengen-visit-visa-pakistan/', country: 'de', type: 'visit' },
+        uk: { hub: '/visit-visa/uk-visit-visa-pakistan/', country: 'gb', type: 'visit' },
+        usa: { hub: '/visit-visa/usa-visit-visa-pakistan/', country: null, type: 'visit' },
+        gulf: { hub: '/visit-visa/dubai-visit-visa-pakistan/', country: 'ae', type: 'visit' },
+        other: { hub: '/business-registration/', country: 'de', type: 'visit' },
+      };
+      const hit = map[dest];
+      if (hit) {
+        hub = answers.purpose === 'setup' ? '/business-registration/' : hit.hub;
+        checklist = checklistUrl(hit.country, hit.type);
+      }
+    }
+
+    if (path === 'attestation') {
+      if (dest === 'gulf') {
+        hub =
+          answers.stage === 'mofa'
+            ? '/document-services/saudi-embassy-attestation/'
+            : '/document-services/mofa-attestation/';
+        checklist = hub;
+      } else if (dest === 'eu' || dest === 'settler') {
+        hub = '/document-services/apostille-pakistan/';
+        checklist = hub;
+      } else if (answers.stage === 'mofa') {
+        hub = '/document-services/mofa-attestation/';
+        checklist = hub;
+      }
+    }
+
+    return { hub, checklist };
+  }
+
   function mount(rootSelector, path) {
     const root = document.querySelector(rootSelector);
     if (!root) return;
@@ -509,6 +592,7 @@
         const vibe = band(score);
         const { strengths, gaps } = strengthsAndGaps(path, answers, questions);
         const hints = prepHints(path, score);
+        const links = linksFor(path, answers);
         const waHref = waLink(
           `Hi SK Immigration — I completed the ${meta.title} eligibility check (score ${score}). I want to submit an inquiry and start my process.`,
         );
@@ -576,7 +660,7 @@
                   </ol>
                   <div class="start-actions start-actions--tight">
                     <a class="start-btn start-btn--wa" target="_blank" rel="noopener" href="${waHref}">${inquiryFallback ? 'Send WhatsApp inquiry' : 'Message us on WhatsApp'}</a>
-                    <a class="start-btn start-btn--ghost" href="${meta.checklist}">Open checklist while you wait</a>
+                    <a class="start-btn start-btn--ghost" href="${links.checklist}">Open checklist while you wait</a>
                   </div>
                 </div>`
                   : `
@@ -625,8 +709,8 @@
 
             <div class="start-actions start-actions--secondary">
               <a class="start-btn start-btn--wa" target="_blank" rel="noopener" href="${waHref}">WhatsApp now</a>
-              <a class="start-btn start-btn--ghost" href="${meta.checklist}">Open checklist</a>
-              <a class="start-btn start-btn--ghost" href="${meta.hub}">Pathway guide</a>
+              <a class="start-btn start-btn--ghost" href="${links.checklist}">Open checklist</a>
+              <a class="start-btn start-btn--ghost" href="${links.hub}">Pathway guide</a>
               <button type="button" class="start-btn start-btn--ghost" id="startRedo">Retake check</button>
             </div>
             <p class="start-foot">Guidance only. SK Immigration prepares files and explains requirements — we do not guarantee visas, admissions or attestation outcomes.</p>
@@ -681,5 +765,5 @@
     render();
   }
 
-  window.SKPathwayStart = { mount, META, QUESTIONS };
+  window.SKPathwayStart = { mount, META, QUESTIONS, linksFor };
 })();
