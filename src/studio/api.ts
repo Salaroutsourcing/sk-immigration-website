@@ -26,6 +26,25 @@ async function req<T>(path: string, init: RequestInit = {}): Promise<T> {
   return data as T;
 }
 
+export type StudioLead = {
+  id: string;
+  createdAt?: string;
+  updatedAt?: string | null;
+  type?: string;
+  name?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  meta?: string | null;
+  status?: string;
+  data?: Record<string, unknown> | null;
+};
+
+export type StudioLeadNote = {
+  id: string;
+  body: string;
+  createdAt?: string;
+};
+
 export const api = {
   me: () =>
     req<{
@@ -78,4 +97,27 @@ export const api = {
       targets?: { news: number; 'web-stories': number; blog: number };
       user: StudioUser;
     }>('/api/studio/settings'),
+
+  /* Website inquiries (D1 leads) — authorized by Studio GitHub session */
+  leads: (opts: { type?: string; status?: string; limit?: number } = {}) => {
+    const params = new URLSearchParams();
+    if (opts.type) params.set('type', opts.type);
+    if (opts.status) params.set('status', opts.status);
+    params.set('limit', String(opts.limit || 500));
+    return req<{ ok: boolean; leads: StudioLead[]; counts?: Record<string, number> }>(
+      `/api/admin/leads?${params.toString()}`,
+    );
+  },
+  lead: (id: string) =>
+    req<{ ok: boolean; lead: StudioLead; notes: StudioLeadNote[] }>(`/api/admin/leads/${encodeURIComponent(id)}`),
+  updateLeadStatus: (id: string, status: string) =>
+    req<{ ok: boolean }>(`/api/admin/leads/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    }),
+  addLeadNote: (id: string, body: string) =>
+    req<{ ok: boolean }>(`/api/admin/leads/${encodeURIComponent(id)}/notes`, {
+      method: 'POST',
+      body: JSON.stringify({ body }),
+    }),
 };

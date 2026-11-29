@@ -8,6 +8,7 @@ import { collectionFromPath } from './constants';
 import { ContentList } from './pages/ContentList';
 import { Dashboard } from './pages/Dashboard';
 import { EntryEditor } from './pages/EntryEditor';
+import { Inquiries } from './pages/Inquiries';
 import { Keywords } from './pages/Keywords';
 import { MediaLibrary } from './pages/Media';
 import { Settings } from './pages/Settings';
@@ -117,6 +118,7 @@ export default function StudioApp() {
         pending = '';
         const map: Record<string, string> = {
           d: '/studio/',
+          i: '/studio/inquiries',
           n: '/studio/news',
           b: '/studio/blog',
           s: '/studio/stories',
@@ -196,7 +198,8 @@ export default function StudioApp() {
   const isEditor = Boolean(collection && route.second && route.second !== 'new');
 
   let page: ReactNode = <Dashboard onNavigate={navigate} toast={toast} />;
-  if (route.section === 'media') page = <MediaLibrary toast={toast} />;
+  if (route.section === 'inquiries') page = <Inquiries toast={toast} />;
+  else if (route.section === 'media') page = <MediaLibrary toast={toast} />;
   else if (route.section === 'keywords') page = <Keywords toast={toast} />;
   else if (route.section === 'settings') page = <Settings toast={toast} />;
   else if (collection && isNew) {

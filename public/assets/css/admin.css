@@ -58,6 +58,22 @@ a:hover {
   display: none !important;
 }
 
+.adm-login-hint {
+  margin: 0.85rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--adm-dim);
+  text-align: center;
+}
+
+.adm-table tr.is-new td:first-child {
+  box-shadow: inset 3px 0 0 var(--adm-gold);
+}
+
+.adm-table tr.is-new {
+  background: #fffbeb;
+}
+
 /* Login */
 .adm-login {
   min-height: 100vh;

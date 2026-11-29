@@ -1,0 +1,17 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout title="Inbox | SK Admin">
+  <script is:inline>
+    document.body.dataset.adminPage = 'leads';
+  </script>
+  <div id="adminRoot" data-admin-page="leads"></div>
+
+  <Fragment slot="scripts">
+    <script is:inline src="/assets/js/config.js"></script>
+    <script is:inline src="/assets/js/api.js"></script>
+    <script is:inline src="/assets/js/admin-shell.js"></script>
+    <script is:inline src="/assets/js/admin-inbox.js"></script>
+  </Fragment>
+</AdminLayout>

@@ -2,8 +2,8 @@
  * SK Immigration Services — Worker API
  *
  * Static site via ASSETS (Astro dist/) + /api/* for leads.
- * Old /admin HTML is retired; /admin 301s to /studio/.
- * Studio auth + CMS: worker/studio.js
+ * /admin — password CRM inbox (sk_admin cookie + D1 leads).
+ * /studio — GitHub OAuth content CMS (worker/studio.js).
  */
 
 import {
@@ -11,6 +11,7 @@ import {
   studioAssetFallback,
   isStudioApi,
   isStudioPath,
+  readStudioSession,
 } from './studio.js';
 
 const SESSION_COOKIE = 'sk_admin';
@@ -349,12 +350,6 @@ export default {
       return Response.redirect(new URL(landerTarget, url).toString(), 301);
     }
 
-    // Retired CRM — new studio ships in Phase 1
-    const pathLower = url.pathname.toLowerCase();
-    if (pathLower === '/admin' || pathLower.startsWith('/admin/')) {
-      return Response.redirect(new URL('/studio/', url).toString(), 301);
-    }
-
     // Legal aliases
     if (url.pathname === '/cookies' || url.pathname === '/cookie' || url.pathname === '/cookie-policy') {
       return Response.redirect(new URL('/cookies.html', url).toString(), 301);
@@ -420,12 +415,18 @@ function withSecurityHeaders(response, pathname = '') {
   });
 }
 
+function isAdminPath(pathname = '') {
+  const p = String(pathname).toLowerCase();
+  return p === '/admin' || p.startsWith('/admin/');
+}
+
 function withStudioHeaders(pathname, response) {
   const secured = withSecurityHeaders(response, pathname);
   const headers = new Headers(secured.headers);
-  if (isStudioPath(pathname) || isStudioApi(pathname)) {
+  if (isStudioPath(pathname) || isStudioApi(pathname) || isAdminPath(pathname)) {
     headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
-    headers.set('Cache-Control', 'no-store');
+    headers.set('Cache-Control', 'no-store, max-age=0');
+    headers.set('Pragma', 'no-cache');
   } else {
     applyPublicCache(pathname, headers);
   }
@@ -654,7 +655,10 @@ function sessionSecret(env) {
 }
 
 async function requireAdmin(request, env) {
-  if (!(await verifySession(request, env))) return null;
+  /* Password CRM cookie OR Studio GitHub/password session — same staff desk. */
+  const adminOk = await verifySession(request, env);
+  const studioOk = adminOk ? null : await readStudioSession(request, env);
+  if (!adminOk && !studioOk) return null;
   if (!env.DB) return 'no_db';
   return true;
 }
