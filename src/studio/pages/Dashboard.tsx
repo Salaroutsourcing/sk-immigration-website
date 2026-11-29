@@ -54,6 +54,20 @@ export function Dashboard({
         </div>
       </div>
 
+      <div className="card" style={{ marginBottom: '1rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'center' }}>
+          <div>
+            <strong>Website inquiries</strong>
+            <p style={{ margin: '0.35rem 0 0', color: 'var(--muted)' }}>
+              Study / visit / business / documents eligibility checks land in Inquiries — not in News or Blog.
+            </p>
+          </div>
+          <button type="button" className="btn btn-primary btn-sm" onClick={() => onNavigate('/studio/inquiries')}>
+            Open inquiries
+          </button>
+        </div>
+      </div>
+
       <ol className="sop-steps">
         <li>
           <strong>1. Blog first.</strong> Stories need this URL. Write the long guide, 3 FAQs, then Publish.

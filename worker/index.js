@@ -11,6 +11,7 @@ import {
   studioAssetFallback,
   isStudioApi,
   isStudioPath,
+  readStudioSession,
 } from './studio.js';
 
 const SESSION_COOKIE = 'sk_admin';
@@ -654,7 +655,10 @@ function sessionSecret(env) {
 }
 
 async function requireAdmin(request, env) {
-  if (!(await verifySession(request, env))) return null;
+  /* Password CRM cookie OR Studio GitHub/password session — same staff desk. */
+  const adminOk = await verifySession(request, env);
+  const studioOk = adminOk ? null : await readStudioSession(request, env);
+  if (!adminOk && !studioOk) return null;
   if (!env.DB) return 'no_db';
   return true;
 }

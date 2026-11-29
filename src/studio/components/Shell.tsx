@@ -5,6 +5,7 @@ import {
   IconBlog,
   IconDash,
   IconGear,
+  IconInbox,
   IconKey,
   IconMedia,
   IconMenu,
@@ -16,6 +17,7 @@ import {
 
 const ICONS = {
   dashboard: IconDash,
+  inquiries: IconInbox,
   news: IconNews,
   blog: IconBlog,
   stories: IconStory,
@@ -26,6 +28,7 @@ const ICONS = {
 
 function activeId(path: string) {
   const pathname = path.split('?')[0];
+  if (pathname.startsWith('/studio/inquiries')) return 'inquiries';
   if (pathname.startsWith('/studio/news')) return 'news';
   if (pathname.startsWith('/studio/blog')) return 'blog';
   if (pathname.startsWith('/studio/stories')) return 'stories';

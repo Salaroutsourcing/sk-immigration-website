@@ -22,6 +22,12 @@ export const IconDash = (p: IconProps) => (
     <rect x="3" y="16" width="7" height="5" rx="1.5" />
   </svg>
 );
+export const IconInbox = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M4 6h16v12H4z" />
+    <path d="m4 8 8 5 8-5" />
+  </svg>
+);
 export const IconNews = (p: IconProps) => (
   <svg {...base(p)}>
     <path d="M4 5h12v14H4z" />

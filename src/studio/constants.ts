@@ -4,6 +4,7 @@ import type { Collection } from './types';
 
 export const NAV = [
   { href: '/studio/', id: 'dashboard', label: 'Dashboard', kbd: 'G D' },
+  { href: '/studio/inquiries', id: 'inquiries', label: 'Inquiries', kbd: 'G I' },
   { href: '/studio/news', id: 'news', label: 'News', kbd: 'G N' },
   { href: '/studio/blog', id: 'blog', label: 'Blog', kbd: 'G B' },
   { href: '/studio/stories', id: 'stories', label: 'Web Stories', kbd: 'G S' },
